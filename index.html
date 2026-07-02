@@ -206,9 +206,15 @@ function render() {
   document.getElementById('legend-max').textContent = currencyFmt.format(maxA);
 }
 
-grist.ready({ requiredAccess: 'read table' });
-grist.onRecords((recs) => {
-  records = recs || [];
+grist.ready({
+  requiredAccess: 'read table',
+  columns: [
+    { name: 'Region', title: 'Nom de la région', type: 'Text' },
+    { name: 'Montant', title: 'Montant', type: 'Numeric' }
+  ]
+});
+grist.onRecords((recs, mappings) => {
+  records = grist.mapColumnNames(recs, mappings) || [];
   render();
 });
 
